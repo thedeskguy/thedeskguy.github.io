@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>thedeskguy · Divyanshu Agarwal</title>
+<meta name="description" content="Divyanshu Agarwal builds things for the web: party games, festival tools, trading dashboards and food apps.">
+<meta property="og:title" content="thedeskguy · Divyanshu Agarwal">
+<meta property="og:description" content="Party games, festival tools, trading dashboards and food apps. All laid out on one desk.">
+<meta name="theme-color" content="#1e5b47">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mat:#1e5b47;--grid:rgba(255,255,255,.06);--grid-major:rgba(255,255,255,.13);
+  --paper:#fbf8f1;--ink:#1b1b1b;--muted:#5f5a50;--tape:rgba(236,222,176,.85);
+  --ruler:#f2cf3c;--note:#ffe46b;--accent:#e2412f;
+  --mono:"Space Mono",ui-monospace,monospace;--hand:"Caveat",cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:#eaf4ef;font-family:"Instrument Sans",system-ui,sans-serif;font-size:17px;line-height:1.55;
+  background-color:var(--mat);
+  background-image:
+    linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),
+    linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ruler);outline-offset:3px}
+img{max-width:100%;display:block}
+
+.ruler{height:30px;border-bottom:2px solid var(--ink);
+  background:
+    linear-gradient(90deg,var(--ink) 1.5px,transparent 1.5px) 0 0/60px 16px repeat-x,
+    linear-gradient(90deg,var(--ink) 1px,transparent 1px) 0 0/12px 8px repeat-x,
+    var(--ruler)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+.dymo{display:inline-block;margin:0;font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.16em;line-height:1;
+  color:#fff;background:#141414 linear-gradient(rgba(255,255,255,.08),transparent 45%,rgba(0,0,0,.3));
+  padding:.32em .55em .28em .7em;border-radius:5px;
+  text-shadow:0 1px 0 rgba(255,255,255,.3),0 -1px 0 #000;
+  box-shadow:0 2px 0 rgba(0,0,0,.4),0 14px 24px -8px rgba(0,0,0,.5)}
+
+/* hero */
+.hero{padding:56px 0 40px;display:grid;gap:28px}
+.hero h1{font-size:clamp(1.9rem,7.5vw,4.4rem);transform:rotate(-2deg);justify-self:start}
+.desk{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
+.paper{background:var(--paper);color:var(--ink);border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.2),0 22px 36px -16px rgba(0,0,0,.6)}
+.intro{padding:28px 30px;transform:rotate(.6deg);position:relative}
+.intro .hello{font-family:var(--mono);font-weight:700;font-size:1.5rem;margin:0 0 8px}
+.intro p{margin:0 0 14px;font-size:1.12rem}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.links a{font-family:var(--mono);font-weight:700;font-size:.92rem;text-decoration:none;border:2px solid var(--ink);border-radius:4px;padding:6px 12px;background:#fff;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.links a:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.links a.primary{background:var(--ruler)}
+.sticky{background:var(--note);color:var(--ink);font-family:var(--hand);font-size:1.7rem;line-height:1.15;padding:26px 22px 30px;transform:rotate(3.5deg);
+  box-shadow:0 22px 30px -18px rgba(0,0,0,.7);margin-top:18px;justify-self:center;max-width:300px;
+  background-image:linear-gradient(rgba(0,0,0,.05),transparent 22%)}
+.sticky a{text-decoration-thickness:2px;text-underline-offset:3px}
+.tape{position:absolute;top:-13px;left:50%;width:112px;height:26px;transform:translateX(-50%) rotate(-3deg);background:var(--tape);box-shadow:0 1px 2px rgba(0,0,0,.18);
+  -webkit-mask:linear-gradient(90deg,transparent 0 2px,#000 2px calc(100% - 2px),transparent 0);mask:linear-gradient(90deg,transparent 0 2px,#000 2px calc(100% - 2px),transparent 0)}
+
+/* sections */
+section{padding:34px 0 20px}
+.label{font-size:1.05rem;margin-bottom:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:56px 44px;padding-top:6px}
+.card{position:relative;background:var(--paper);color:var(--ink);padding:14px 14px 20px;border-radius:3px;
+  box-shadow:0 1px 0 rgba(0,0,0,.2),0 22px 34px -16px rgba(0,0,0,.65);transform:rotate(var(--r,0deg));transition:transform .25s ease}
+.card:hover{transform:rotate(0deg) translateY(-6px)}
+.shot{display:block;aspect-ratio:16/10;overflow:hidden;border:1px solid #d9d2c2;background:#e9e4d8}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.shot.phone{background:#6c2bd9;position:relative}
+.shot.phone img{position:absolute;top:6%;left:50%;transform:translateX(-50%) rotate(-3deg);width:auto;height:88%;border:3px solid #111;border-radius:14px;box-shadow:6px 8px 0 rgba(0,0,0,.35)}
+.card h3{font-family:var(--mono);font-size:1.3rem;margin:16px 4px 4px;line-height:1.2}
+.card p{margin:0 4px 12px;color:#3a3832}
+.tags{list-style:none;margin:0 4px 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tags li{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;background:#ece5d5;padding:2px 8px;border-radius:3px}
+.go{margin:0 4px;font-family:var(--mono);font-weight:700;font-size:.9rem;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px;overflow-wrap:anywhere}
+
+/* drawer */
+.notebook{position:relative;color:var(--ink);padding:32px 24px 32px 70px;max-width:820px;transform:rotate(-.4deg);
+  background:var(--paper) linear-gradient(90deg,transparent 50px,#e7a29b 50px 52px,transparent 52px);
+  background-image:linear-gradient(90deg,transparent 50px,#e7a29b 50px 52px,transparent 52px),repeating-linear-gradient(transparent 0 31px,#c9d8e6 31px 32px);
+  line-height:32px}
+.notebook ul{list-style:none;margin:0;padding:0}
+.notebook li{display:flex;flex-wrap:wrap;column-gap:12px;align-items:baseline;min-height:32px}
+.notebook a{font-weight:600;text-underline-offset:3px}
+.notebook .what{font-family:var(--hand);font-size:1.45rem;color:#2b4a8c;line-height:32px}
+
+footer{padding:40px 0 48px;text-align:center;font-family:var(--mono);font-size:.85rem;color:#bcd6cb}
+
+@media (max-width:760px){
+  .desk{grid-template-columns:1fr}
+  .intro{padding:24px 20px;transform:none}
+  .sticky{transform:rotate(2deg);margin-top:0}
+  .card{--r:0deg!important}
+  .notebook{padding-left:62px;transform:none}
+  .grid{gap:44px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="ruler" aria-hidden="true"></div>
+<main class="wrap">
+
+  <header class="hero">
+    <h1 class="dymo">thedeskguy</h1>
+    <div class="desk">
+      <div class="paper intro">
+        <span class="tape" aria-hidden="true"></span>
+        <p class="hello">Hi, I'm Divyanshu.</p>
+        <p>I build things for the web: party games, tools for Indian festivals, trading dashboards and food apps. Some are for friends, some are for clients, and some exist only because I wanted them. The good ones are laid out on this desk.</p>
+        <div class="links">
+          <a class="primary" href="#work">See the work ↓</a>
+          <a href="https://github.com/thedeskguy" rel="me">GitHub ↗</a>
+        </div>
+      </div>
+      <p class="sticky">psst… play <a href="https://thedeskguy.github.io/chupa-rustam/">Chupa Rustam</a> at your next party 🕵️</p>
+    </div>
+  </header>
+
+  <section id="work" aria-labelledby="work-h">
+    <h2 class="dymo label" id="work-h">On the desk</h2>
+    <div class="grid">
+
+      <article class="card" style="--r:-1.2deg">
+        <span class="tape" aria-hidden="true"></span>
+        <a class="shot phone" href="https://thedeskguy.github.io/chupa-rustam/" tabindex="-1" aria-hidden="true"><img src="shots/game.jpg" alt="" width="480" height="864" loading="lazy"></a>
+        <h3>Chupa Rustam</h3>
+        <p>A pass-the-phone imposter party game with Indian word lists. Everyone gets the secret word except one faker. Card flips, voting, drumroll, scoreboard.</p>
+        <ul class="tags"><li>Game</li><li>Vanilla JS</li><li>Mobile-first</li></ul>
+        <a class="go" href="https://thedeskguy.github.io/chupa-rustam/">Play it ↗</a>
+      </article>
+
+      <article class="card" style="--r:1deg">
+        <span class="tape" aria-hidden="true"></span>
+        <a class="shot" href="https://greetingcards-lake.vercel.app" tabindex="-1" aria-hidden="true"><img src="shots/greetz.jpg" alt="" width="960" height="600" loading="lazy"></a>
+        <h3>FestiveGreetz</h3>
+        <p>Personalised greeting cards for Indian festivals in seconds. Pick a design, add your name, share it straight to WhatsApp. Free, no login.</p>
+        <ul class="tags"><li>Web app</li><li>Tailwind</li><li>SEO</li></ul>
+        <a class="go" href="https://greetingcards-lake.vercel.app">Make a card ↗</a>
+      </article>
+
+      <article class="card" style="--r:.8deg">
+        <span class="tape" aria-hidden="true"></span>
+        <a class="shot" href="https://nse-trading-dashboard.vercel.app" tabindex="-1" aria-hidden="true"><img src="shots/nse.jpg" alt="" width="960" height="600" loading="lazy"></a>
+        <h3>TradeDash</h3>
+        <p>Buy-side decision support for NSE stocks: live buy/sell signals, an options chain and ML direction predictions for NIFTY 50. It never places orders.</p>
+        <ul class="tags"><li>Fintech</li><li>Python</li><li>ML</li><li>TypeScript</li></ul>
+        <a class="go" href="https://nse-trading-dashboard.vercel.app">Open the dashboard ↗</a>
+      </article>
+
+      <article class="card" style="--r:-.9deg">
+        <span class="tape" aria-hidden="true"></span>
+        <a class="shot" href="https://hyperlocal-five-iota.vercel.app" tabindex="-1" aria-hidden="true"><img src="shots/hyperlocal.jpg" alt="" width="960" height="600" loading="lazy"></a>
+        <h3>Hyperlocal</h3>
+        <p>Remember every meal, rediscover every place. Log what you eat with a photo and location, and see what people around you are eating right now.</p>
+        <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Location</li></ul>
+        <a class="go" href="https://hyperlocal-five-iota.vercel.app">Try it ↗</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section aria-labelledby="drawer-h">
+    <h2 class="dymo label" id="drawer-h">In the drawer</h2>
+    <div class="paper notebook">
+      <ul>
+        <li><a href="https://github.com/thedeskguy/littlelemon">Little Lemon</a><span class="what">restaurant capstone, React</span></li>
+        <li><a href="https://github.com/thedeskguy/tictactoe">Tic Tac Toe</a><span class="what">the classic, in JavaScript</span></li>
+        <li><a href="https://thedeskguy.github.io/Weather/">Weather</a><span class="what">simple weather site</span></li>
+        <li><a href="https://thedeskguy.github.io/Travel/">Travel</a><span class="what">short travel website</span></li>
+        <li><a href="https://github.com/thedeskguy/employee-career-path-finder">Career Path Finder</a><span class="what">employee career paths, Python</span></li>
+        <li><a href="https://github.com/thedeskguy/Bank_Management_system_project">Bank Management System</a><span class="what">Java</span></li>
+        <li><a href="https://github.com/thedeskguy/mini_projects">Mini projects</a><span class="what">small Python experiments</span></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<footer>© 2026 Divyanshu Agarwal · made on a cutting mat</footer>
+</body>
+</html>
