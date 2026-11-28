@@ -66,13 +66,14 @@ img{max-width:100%;display:block}
 /* sections */
 section{padding:34px 0 20px}
 .label{font-size:1.05rem;margin-bottom:34px}
+.aside{margin:-18px 0 34px;max-width:560px;color:#d5e9e0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:56px 44px;padding-top:6px}
 .card{position:relative;background:var(--paper);color:var(--ink);padding:14px 14px 20px;border-radius:3px;
   box-shadow:0 1px 0 rgba(0,0,0,.2),0 22px 34px -16px rgba(0,0,0,.65);transform:rotate(var(--r,0deg));transition:transform .25s ease}
 .card:hover{transform:rotate(0deg) translateY(-6px)}
 .shot{display:block;aspect-ratio:16/10;overflow:hidden;border:1px solid #d9d2c2;background:#e9e4d8}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
-.shot.phone{background:#6c2bd9;position:relative}
+.shot.phone{background:var(--pbg,#6c2bd9);position:relative}
 .shot.phone img{position:absolute;top:6%;left:50%;transform:translateX(-50%) rotate(-3deg);width:auto;height:88%;border:3px solid #111;border-radius:14px;box-shadow:6px 8px 0 rgba(0,0,0,.35)}
 .card h3{font-family:var(--mono);font-size:1.3rem;margin:16px 4px 4px;line-height:1.2}
 .card h3 small{font-size:.6em;font-weight:400;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-left:4px;white-space:nowrap}
@@ -116,26 +117,62 @@ footer{padding:40px 0 48px;text-align:center;font-family:var(--mono);font-size:.
         <p class="hello">Hi, I'm Divyanshu.</p>
         <p>I build things for the web: party games, tools for Indian festivals, trading dashboards and food apps. Some are for friends, some are for clients, and some exist only because I wanted them. The good ones are laid out on this desk.</p>
         <div class="links">
-          <a class="primary" href="#work">See the work ↓</a>
+          <a class="primary" href="#games">Play the games ↓</a>
+          <a href="#work">See the work ↓</a>
           <a href="https://github.com/thedeskguy" rel="me">GitHub ↗</a>
         </div>
       </div>
-      <p class="sticky">psst… play <a href="https://impostor.thedeskguy.online/">Impostor</a> at your next party 🕵️</p>
+      <p class="sticky">psst… hosting a party? <a href="#games">Game night</a> is sorted 🎲</p>
     </div>
   </header>
 
-  <section id="work" aria-labelledby="work-h">
-    <h2 class="dymo label" id="work-h">On the desk</h2>
+  <section id="games" aria-labelledby="games-h">
+    <h2 class="dymo label" id="games-h">Game night</h2>
+    <p class="aside">Party games for one phone and a room full of friends. No app, no login: open the link and pass it around.</p>
     <div class="grid">
 
       <article class="card" style="--r:-1.2deg">
         <span class="tape" aria-hidden="true"></span>
         <a class="shot phone" href="https://impostor.thedeskguy.online/" tabindex="-1" aria-hidden="true"><img src="shots/game.jpg" alt="" width="480" height="864" loading="lazy"></a>
         <h3>Impostor <small>desi edition</small></h3>
-        <p>A pass-the-phone impostor party game with Indian word lists. Everyone gets the secret word except one faker. Card flips, voting, drumroll, scoreboard.</p>
-        <ul class="tags"><li>Game</li><li>Vanilla JS</li><li>Mobile-first</li></ul>
+        <p>Everyone gets the secret word except one faker. Give one-word clues, vote, and catch them before they guess it. Indian word lists, card flips, drumroll, scoreboard.</p>
+        <ul class="tags"><li>3+ players</li><li>Word game</li></ul>
         <a class="go" href="https://impostor.thedeskguy.online/">Play it ↗</a>
       </article>
+
+      <article class="card" style="--r:1deg">
+        <span class="tape" aria-hidden="true"></span>
+        <a class="shot phone" style="--pbg:#22244f" href="https://thedeskguy.online/mafia/" tabindex="-1" aria-hidden="true"><img src="shots/mafia.jpg" alt="" width="480" height="864" loading="lazy"></a>
+        <h3>Mafia</h3>
+        <p>The classic, with the phone as narrator. Secret roles, night moves passed around the circle, a doctor, a detective, and votes by day. No moderator needed.</p>
+        <ul class="tags"><li>4+ players</li><li>Social deduction</li></ul>
+        <a class="go" href="https://thedeskguy.online/mafia/">Play it ↗</a>
+      </article>
+
+      <article class="card" style="--r:.8deg">
+        <span class="tape" aria-hidden="true"></span>
+        <a class="shot phone" style="--pbg:#11807f" href="https://thedeskguy.online/charades/" tabindex="-1" aria-hidden="true"><img src="shots/charades.jpg" alt="" width="480" height="864" loading="lazy"></a>
+        <h3>Dumb Charades <small>bollywood edition</small></h3>
+        <p>Act out Bollywood movies, songs and shows for your team before the clock runs out. Teams, one skip per turn, a hold-to-peek button for the actor.</p>
+        <ul class="tags"><li>2+ teams</li><li>Acting</li></ul>
+        <a class="go" href="https://thedeskguy.online/charades/">Play it ↗</a>
+      </article>
+
+      <article class="card" style="--r:-.9deg">
+        <span class="tape" aria-hidden="true"></span>
+        <a class="shot phone" style="--pbg:#d63f7d" href="https://thedeskguy.online/kaun-sabse-zyada/" tabindex="-1" aria-hidden="true"><img src="shots/kaun.jpg" alt="" width="480" height="864" loading="lazy"></a>
+        <h3>Kaun Sabse Zyada?</h3>
+        <p>"Who's most likely to reply first in the family WhatsApp group?" Everyone points at once, the winner earns a title, and the awards come at the end.</p>
+        <ul class="tags"><li>3+ players</li><li>Icebreaker</li></ul>
+        <a class="go" href="https://thedeskguy.online/kaun-sabse-zyada/">Play it ↗</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <h2 class="dymo label" id="work-h">On the desk</h2>
+    <div class="grid">
 
       <article class="card" style="--r:1deg">
         <span class="tape" aria-hidden="true"></span>
